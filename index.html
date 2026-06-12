@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Goblin Creative</title>
-<meta name="description" content="Goblin Creative ApS — kontakt: rws@goblin-creative.com">
+<meta name="description" content="Goblin Creative ApS — kreativ virksomhed.">
 <style>
   @font-face {
     font-family: 'Interstate';
@@ -116,7 +116,21 @@
   </svg>
 </main>
 <footer>
-  Goblin Creative ApS<span class="sep">&middot;</span>CVR 42377546<span class="sep">&middot;</span><a href="mailto:rws@goblin-creative.com">rws@goblin-creative.com</a>
+  Goblin Creative ApS<span class="sep">&middot;</span>CVR 42377546<span class="sep">&middot;</span><span id="k"></span>
 </footer>
+<script>
+  // Adressen samles først ved indlæsning - den findes ikke i den rå HTML
+  (function () {
+    var u = ['rws'], d = ['goblin', 'creative'].join('-') + '.com';
+    var addr = u.join('') + '\u0040' + d;
+    var a = document.createElement('a');
+    a.href = 'mai' + 'lto:' + addr;
+    a.textContent = addr;
+    document.getElementById('k').appendChild(a);
+  })();
+</script>
+<noscript>
+  <style>footer .sep:last-of-type { display: none; }</style>
+</noscript>
 </body>
 </html>
